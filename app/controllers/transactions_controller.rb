@@ -55,6 +55,7 @@ class TransactionsController < ApplicationController
   def update
     respond_to do |format|
       if @transaction.update(transaction_params)
+        @transaction.remove_future if params[:commit] == "Update and remove future"
 
         @transaction.propogate_ignore
         @transaction.calculate_cumulative_total

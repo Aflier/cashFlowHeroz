@@ -64,6 +64,24 @@ class Transaction < ApplicationRecord
     end
   end
 
+  def remove_future
+    return if child.nil?
+
+    child.remove_child
+
+    # Finally we update the trasaction itself so we show the "duplicate" button again
+    reload
+    broadcast_replace_to mission,
+                         target: self,
+                         partial: "transactions/transaction"
+  end
+
+  def remove_child
+    child&.remove_child
+    broadcast_remove_to mission, target: self
+    destroy
+  end
+
   def propogate_ignore
     return if child.nil?
     return unless ignore_previously_changed?

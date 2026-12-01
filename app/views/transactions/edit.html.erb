@@ -4,9 +4,17 @@
   <h1 class="font-bold text-4xl">Editing transaction</h1>
   <%= turbo_frame_tag :remote_modal, target: :_top do %>
     <%= form_with(model: @transaction, class: "contents") do |form| %>
+      <% submit_buttons = capture do %>
+        <%= form.submit class: "btn-update", data: { turbo_frame: :_top } %>
+
+        <%= form.submit "Update and remove future",
+                    form_class: "!btn-edit",
+                    data: {
+                      turbo_frame: :_top,
+                    } %>
+      <% end %>
       <%= render 'shared/modal', title: "Edit Transaction",
-                 submit: form.submit(class: "btn-update",
-                                     data: { turbo_frame: :_top }) do %>
+                 submit: submit_buttons do %>
         <%= render "form", transaction: @transaction, form: form %>
       <% end %>
     <% end %>
