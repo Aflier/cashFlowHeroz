@@ -28,7 +28,7 @@
     <%= favicon_link_tag "/icony.svg" %>
   </head>
 
-  <body data-controller="connectors" class="connectors-place h-screen">
+  <body data-controller="connectors link_to" class="connectors-place h-screen">
     <%= turbo_stream_from current_user if user_signed_in? %>
 
     <%= render "layouts/top_nav" %>
