@@ -1,0 +1,3 @@
+<%= render transaction %>
+
+<%= render "child", transaction: transaction.child if transaction.child.present? %>
