@@ -4,7 +4,6 @@ class FetchXeroInvoiceJob < ApplicationJob
   def perform(invoice_guid, tenant_id)
     puts ">>>>>>> Doing the Job now"
 
-
     # 1. Fetch matching organization credentials
     token_record = Mission.find_by!(tenant_id: tenant_id)
 
@@ -43,7 +42,7 @@ class FetchXeroInvoiceJob < ApplicationJob
     Rails.logger.info "Contact Person: #{invoice.contact.name}"
     Rails.logger.info "Invoice Total: #{invoice.total}"
 
-    invoice_due_date = (invoice.due_date ? invoice.due_date : 2.weeks.from_now)
+    invoice_due_date = invoice_transaction_date
 
     transaction = token_record.transactions.find_or_create_by!(xero_uuid: invoice.invoice_id) do |transaction|
       transaction.amount = invoice.total
@@ -51,8 +50,11 @@ class FetchXeroInvoiceJob < ApplicationJob
       transaction.transaction_at = invoice_due_date # We need this here to pass validation
     end
 
-    transaction.update(transaction_at: invoice_due_date, why: "#{invoice.invoice_number} - #{invoice.contact.name}", status: invoice.status, raw: invoice.to_s,
-      amount: invoice.total)
+    transaction.update(transaction_at: invoice_due_date,
+                       why: "#{invoice.invoice_number} - #{invoice.contact.name}",
+                       status: invoice.status,
+                       raw: invoice.to_s,
+                       amount: invoice.total)
 
     transaction.calculate_cumulative_total
 
@@ -60,5 +62,14 @@ class FetchXeroInvoiceJob < ApplicationJob
     invoice.line_items.each do |line|
       Rails.logger.info "Line Item: #{line.description} | Price: #{line.line_amount}"
     end
+  end
+
+  private
+
+  def invoice_transaction_date
+    return invoice.fully_paid_on_date if invoice.fully_paid_on_date.present?
+    return invoice.due_date.presence if invoice.due_date.present?
+
+    2.weeks.from_now
   end
 end

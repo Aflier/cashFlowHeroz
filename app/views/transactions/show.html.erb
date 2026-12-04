@@ -1,4 +1,5 @@
 <% content_for :title, "Showing transaction" %>
+<%= turbo_stream_from @mission %>
 
 <%= link_to "Edit this transaction",
 edit_transaction_path(@transaction),
