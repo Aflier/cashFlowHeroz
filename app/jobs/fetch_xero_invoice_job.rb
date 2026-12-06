@@ -67,8 +67,13 @@ class FetchXeroInvoiceJob < ApplicationJob
   private
 
   def invoice_transaction_date(invoice)
+    puts ">>>> Try date paid"
     return invoice.fully_paid_on_date if invoice.fully_paid_on_date.present?
+
+    puts ">>>> Nope: Try due date"
     return invoice.due_date.presence if invoice.due_date.present?
+
+    puts ">>>> Nope: Just make it 2 weeks"
 
     2.weeks.from_now
   end
