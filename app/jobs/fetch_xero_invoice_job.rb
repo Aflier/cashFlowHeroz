@@ -42,7 +42,7 @@ class FetchXeroInvoiceJob < ApplicationJob
     Rails.logger.info "Contact Person: #{invoice.contact.name}"
     Rails.logger.info "Invoice Total: #{invoice.total}"
 
-    invoice_due_date = invoice_transaction_date
+    invoice_due_date = invoice_transaction_date(invoice)
 
     transaction = token_record.transactions.find_or_create_by!(xero_uuid: invoice.invoice_id) do |transaction|
       transaction.amount = invoice.total
@@ -66,7 +66,7 @@ class FetchXeroInvoiceJob < ApplicationJob
 
   private
 
-  def invoice_transaction_date
+  def invoice_transaction_date(invoice)
     return invoice.fully_paid_on_date if invoice.fully_paid_on_date.present?
     return invoice.due_date.presence if invoice.due_date.present?
 
