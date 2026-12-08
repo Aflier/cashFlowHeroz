@@ -4,10 +4,12 @@
       <%= icons__mission %>
       <%= @mission.name %>
       <% if current_user.missions.many? %>
-        <small>
-          <%= icons__legal_entity %>
-          <%= @mission.legal_entity.name %>
-        </small>
+        <div>
+          <small>
+            <%= icons__legal_entity %>
+            <%= @mission.legal_entity.name %>
+          </small>
+        </div>
       <% end %>
 
       <%= render "badges" %>
