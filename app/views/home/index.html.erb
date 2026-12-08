@@ -1,6 +1,6 @@
 <h1>Your Missions</h1>
 
-<div class="grid grid-cols-1 md:grid-cols-3">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
   <% @missions.each do |mission| %>
     <%= turbo_frame_tag mission, src: mission_card_path(mission), target: :_top %>
   <% end %>
