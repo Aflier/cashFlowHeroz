@@ -3,7 +3,7 @@ class HomeController < ApplicationController
     @missions = Mission.all
 
     if current_user.missions.size == 1
-      redirect_to current_user.missions.first
+      # redirect_to current_user.missions.first
     end
   end
 end

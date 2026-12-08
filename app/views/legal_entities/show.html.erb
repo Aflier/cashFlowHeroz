@@ -1,6 +1,6 @@
 <h1><%= @legal_entity.name %></h1>
 <h2>Missions</h2>
-<div class="grid grid-cols-3">
+<div class="grid grid-cols-1 sm:grid-cols-3">
   <% @legal_entity.missions.each do |mission| %>
     <%= turbo_frame_tag mission, src: mission_card_path(mission), target: :_top %>
   <% end %>

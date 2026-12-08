@@ -1,6 +1,8 @@
-<h1>Your Missions: <%= Current.user.email_address %></h1>
+<h1>Your Missions:
+  <%= Current.user.email_address %></h1>
 
-<% @missions.each do |mission| %>
-  <p><%= link_to_if (can? :show, mission), mission.name, mission %></p>
-<% end %>
-
+<div class="grid grid-cols-1 md:grid-cols-3">
+  <% @missions.each do |mission| %>
+    <%= turbo_frame_tag mission, src: mission_card_path(mission), target: :_top %>
+  <% end %>
+</div>
