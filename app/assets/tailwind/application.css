@@ -14,12 +14,14 @@
 @import "./shared.css" layer(components);
 @import "./slider.css" layer(components);
 @import "./suite_utilities.css";
+@import "./table.css";
 
 
 @theme {
   --color-brand-primary: var(--color-green-900);
   --color-brand-subtle: var(--color-green-300);
   --color-brand-active: var(--color-green-700);
+  --color-brand-hover: var(--color-green-500);
 }
 
 @layer base {

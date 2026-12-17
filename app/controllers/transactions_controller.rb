@@ -76,10 +76,8 @@ class TransactionsController < ApplicationController
   def destroy
     @transaction.destroy!
 
-    respond_to do |format|
-      format.html { redirect_to @transaction.mission, notice: "Transaction was successfully destroyed.", status: :see_other }
-      format.json { head :no_content }
-    end
+    puts ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+    puts ">>>>> Removing Transaction"
   end
 
   private
